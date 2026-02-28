@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Eraaa 💕</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at center, #ffd6e8, #ffc0d9 70%);
+}
+
+/* ===== Ambient Glow ===== */
+
+body::after {
+  content: "";
+  position: fixed;
+  width: 60vmin;
+  height: 60vmin;
+  background: rgba(255, 182, 193, 0.4);
+  border-radius: 50%;
+  filter: blur(80px);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: glowBreath 7s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes glowBreath {
+  0%,100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+/* ===== Floating Flowers ===== */
+
+.floating-flower {
+  position: fixed;
+  font-size: 18px;
+  opacity: 0.15;
+  pointer-events: none;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh); }
+  to   { transform: translateY(-10vh); }
+}
+
+/* ===== Page System ===== */
+
+.page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.page.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+h1 {
+  margin: 0 20px;
+  transform: translateY(30px);
+  opacity: 0;
+  transition: all 0.8s ease;
+}
+
+.page.active h1 {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+button {
+  margin-top: 30px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  background: #ff8fb1;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* ===== Gifts ===== */
+
+.gifts {
+  display: flex;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.gift {
+  font-size: 40px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.gift:active {
+  transform: scale(0.92);
+}
+
+.reveal {
+  margin-top: 15px;
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+  transition: all 0.4s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ===== Cat Float ===== */
+
+.cat {
+  font-size: 40px;
+  animation: floatCat 3s ease-in-out infinite;
+}
+
+@keyframes floatCat {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-6px) rotate(3deg); }
+}
+
+/* ===== Password Overlay ===== */
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: #ffc0d9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  transition: opacity 1s ease;
+}
+
+input {
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="overlay">
+  <div>
+    <h2>Enter Password 💕</h2>
+    <input type="password" id="password" />
+    <br />
+    <button onclick="unlock()">Unlock</button>
+  </div>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Tumi khubi akta valoo meye Eraa 💕</h1>
+  <button onclick="goToPage('page1','page2')">Continue</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>Tap the gifts 🎁</h1>
+
+  <div class="gifts">
+    <div class="gift" onclick="revealGift(1)">🎁</div>
+    <div class="gift" onclick="revealGift(2)">💝</div>
+    <div class="gift" onclick="revealGift(3)">🎀</div>
+  </div>
+
+  <div id="reveal1" class="reveal">
+    Tumii etto cutee kenooo 🥰<br>
+    Ashoo tomake joriyee dhoriii 🤗
+  </div>
+
+  <div id="reveal2" class="reveal">
+    Amii tomakee onek onek valoobashii...... 💐
+  </div>
+
+  <div id="reveal3" class="reveal cat">
+    😘🥺🥰
+  </div>
+
+  <button onclick="goToPage('page2','page3')">Continue</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>
+    Emon koree thekona 💔<br><br>
+    Jodi kono kichur jonno rag kore thako<br>
+    tahole khomaa koree dao 🤍
+  </h1>
+  <button onclick="goToPage('page3','page4'); finalLetterFade();">Continue</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <h1 class="letter">
+    Kichu niya vaibbona Eraaa, Ami asi to nkii?<br><br>
+    Sob thik hoyee jabee.<br><br>
+    Sudu vorsha rakho amr upor r amr pashe thakoo.<br><br>
+    Ummmaahhhh,<br><br>
+    Hat cheree diyona kokhono….
+  </h1>
+</div>
+
+<script>
+
+/* ===== Floating Background Flowers ===== */
+
+for (let i = 0; i < 18; i++) {
+  const flower = document.createElement("div");
+  flower.innerText = "🌸";
+  flower.className = "floating-flower";
+  flower.style.left = Math.random() * 100 + "vw";
+  flower.style.animationDuration = 12 + Math.random() * 10 + "s";
+  flower.style.fontSize = 14 + Math.random() * 10 + "px";
+  document.body.appendChild(flower);
+}
+
+/* ===== Page Transition ===== */
+
+function goToPage(current, next) {
+  document.getElementById(current).classList.remove("active");
+  setTimeout(() => {
+    document.getElementById(next).classList.add("active");
+  }, 300);
+}
+
+/* ===== Password ===== */
+
+function unlock() {
+  const pass = document.getElementById("password").value;
+  if (pass === "iloveyou") {
+    const overlay = document.getElementById("overlay");
+    overlay.style.opacity = "0";
+    setTimeout(() => overlay.remove(), 1000);
+  }
+}
+
+/* ===== Gift Reveal ===== */
+
+function revealGift(num) {
+  const el = document.getElementById("reveal" + num);
+  el.classList.add("show");
+  if (num === 2) flowerRain();
+}
+
+/* ===== Flower Rain ===== */
+
+function flowerRain() {
+  for (let i = 0; i < 45; i++) {
+    const flower = document.createElement("div");
+    flower.innerText = "🌸";
+    flower.style.position = "fixed";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.top = "-20px";
+    flower.style.fontSize = 18 + Math.random() * 10 + "px";
+    flower.style.pointerEvents = "none";
+    flower.style.animation = `fall ${4 + Math.random() * 3}s linear forwards`;
+    document.body.appendChild(flower);
+    setTimeout(() => flower.remove(), 7000);
+  }
+}
+
+const style = document.createElement("style");
+style.innerHTML = `
+@keyframes fall {
+  to {
+    transform: translateY(100vh) translateX(20px);
+    opacity: 0;
+  }
+}`;
+document.head.appendChild(style);
+
+/* ===== Final Letter Fade ===== */
+
+function finalLetterFade() {
+  setTimeout(() => {
+    const letter = document.querySelector(".letter");
+    letter.style.transition = "opacity 6s ease";
+    letter.style.opacity = "0";
+  }, 15000);
+}
+
+</script>
+</body>
+</html>
